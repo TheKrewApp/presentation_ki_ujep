@@ -17,8 +17,6 @@
 *.snm
 *.vrb
 
-# PDF output
-*.pdf
 
 # Notes build artifacts
 *.pdfpc

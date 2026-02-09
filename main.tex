@@ -1,0 +1,254 @@
+% ============================================================
+% Example Presentation – UJEP PřF Beamer Theme
+% Uses: beamerthemeujep.sty
+% Compile: xelatex main.tex (2x for correct page numbers)
+% Notes:  \def\withnotes{1} before \documentclass to show notes
+% ============================================================
+\documentclass[aspectratio=169, 12pt]{beamer}
+
+\usepackage[english]{babel}
+\usepackage{graphicx}
+\usepackage{booktabs}
+
+% -- Load UJEP theme --
+\usepackage{beamerthemeujep}
+
+% -- (Optional) Override logos --
+% \setheaderlogo{assets/logos/logo_white.png}
+% \settitlelogo{assets/logos/logo_main.jpg}
+% \setcloselogo{assets/logos/logo_white.png}
+
+% ============================================================
+%  METADATA
+% ============================================================
+\title{UJEP Beamer Theme \\ Example Presentation}
+\shorttitle{UJEP Theme Example}
+\subtitle{A Tour of All Theme Features}
+\author{Jan Novák}
+\institute{Univerzita J.\,E.\,Purkyně v Ústí nad Labem \\ Přírodovědecká fakulta}
+\date{\the\day.\the\month.\the\year}
+
+% ============================================================
+\begin{document}
+
+% -- Title slide --
+\titleslide
+
+% ============================================================
+%  TABLE OF CONTENTS
+% ============================================================
+
+\begin{frame}{Outline}
+\tableofcontents
+\end{frame}
+
+% ============================================================
+\section{Text and Lists}
+% ============================================================
+
+\begin{frame}{Basic Text}
+This is a regular content slide with the \textbf{UJEP PřF Beamer theme}.
+
+\vspace{0.3cm}
+The theme uses \textbf{Geist} for titles and headings, and
+{\interfont Inter} for body text and secondary elements.
+The primary accent color is \textcolor{ujepteal}{UJEP Teal}.
+
+\note{
+Speaker notes appear here when compiled with
+\texttt{\textbackslash def\textbackslash withnotes\{1\}}.
+They are rendered on a second screen.
+}
+\end{frame}
+
+\begin{frame}{Frame with Subtitle}{This is the subtitle}
+Frames support an optional subtitle displayed below the title
+in a lighter, smaller font.
+
+\vspace{0.3cm}
+Use the syntax:
+\texttt{\textbackslash begin\{frame\}\{Title\}\{Subtitle\}}
+\end{frame}
+
+\begin{frame}{Itemize Lists}
+\begin{itemize}
+  \item First-level items use a \textcolor{ujepteal}{teal bullet}
+  \item Second item at the top level
+  \begin{itemize}
+    \item Sub-items use a gray circle
+    \item Another sub-item
+  \end{itemize}
+  \item Back to the first level
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Enumerate Lists}
+\begin{enumerate}
+  \item Numbered items are colored in \textcolor{ujepteal}{teal}
+  \item Second numbered item
+  \item Third numbered item
+\end{enumerate}
+
+\vspace{0.5cm}
+Mixed with itemize:
+\begin{itemize}
+  \item Bullet point after enumeration
+  \item Another bullet point
+\end{itemize}
+\end{frame}
+
+% ============================================================
+\section{Blocks}
+% ============================================================
+
+\begin{frame}{Standard Blocks}
+\begin{block}{Default Block}
+  This is a standard block with a teal header
+  and a light teal background.
+\end{block}
+
+\vspace{0.3cm}
+
+\begin{exampleblock}{Example Block}
+  Example blocks use a darker teal header.
+  Use these to highlight code examples or demonstrations.
+\end{exampleblock}
+
+\vspace{0.3cm}
+
+\begin{alertblock}{Alert Block}
+  Alert blocks use a red header.
+  Use these for warnings or important notices.
+\end{alertblock}
+\end{frame}
+
+% ============================================================
+\section{Columns and Figures}
+% ============================================================
+
+\begin{frame}{Two-Column Layout}
+\begin{columns}[T]
+  \begin{column}{0.48\textwidth}
+    \textbf{Left Column}
+    \begin{itemize}
+      \item Use columns to place content side by side
+      \item Great for comparing items
+      \item Or pairing text with a figure
+    \end{itemize}
+  \end{column}
+  \begin{column}{0.48\textwidth}
+    \textbf{Right Column}
+    \begin{enumerate}
+      \item First point
+      \item Second point
+      \item Third point
+    \end{enumerate}
+  \end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Figures}
+\begin{columns}[c]
+  \begin{column}{0.45\textwidth}
+    Include images with standard \LaTeX{} commands.
+
+    \vspace{0.3cm}
+    The theme logo is shown here as an example figure.
+  \end{column}
+  \begin{column}{0.45\textwidth}
+    \begin{center}
+      \includegraphics[width=0.9\textwidth]{assets/logos/logo_main.jpg}
+    \end{center}
+  \end{column}
+\end{columns}
+\end{frame}
+
+% ============================================================
+\section{Tables and Math}
+% ============================================================
+
+\begin{frame}{Tables}
+\begin{center}
+\begin{tabular}{lcc}
+  \toprule
+  \textbf{Feature} & \textbf{Supported} & \textbf{Notes} \\
+  \midrule
+  Custom fonts    & Yes & Geist + Inter \\
+  Speaker notes   & Yes & Second screen \\
+  Custom logos     & Yes & Three positions \\
+  16:9 aspect ratio & Yes & Default \\
+  \bottomrule
+\end{tabular}
+\end{center}
+\end{frame}
+
+\begin{frame}{Mathematics}
+The theme works well with \LaTeX{} math:
+
+\vspace{0.3cm}
+Inline: The equation $E = mc^2$ is well known.
+
+\vspace{0.3cm}
+Display mode:
+\[
+  \int_{-\infty}^{\infty} e^{-x^2}\, dx = \sqrt{\pi}
+\]
+
+\vspace{0.3cm}
+\begin{block}{Euler's Identity}
+  \[ e^{i\pi} + 1 = 0 \]
+\end{block}
+\end{frame}
+
+% ============================================================
+\section{Theme Colors}
+% ============================================================
+
+\begin{frame}{Available Colors}
+The theme defines the following colors:
+
+\vspace{0.3cm}
+\begin{itemize}
+  \item \textcolor{ujepteal}{\rule{1cm}{0.3cm}} \texttt{ujepteal} -- primary accent
+  \item \textcolor{ujeptealdk}{\rule{1cm}{0.3cm}} \texttt{ujeptealdk} -- dark teal
+  \item \colorbox{ujepteallg}{\rule{1cm}{0.3cm}} \texttt{ujepteallg} -- light teal
+  \item \textcolor{ujepgray}{\rule{1cm}{0.3cm}} \texttt{ujepgray} -- gray
+  \item \textcolor{dark}{\rule{1cm}{0.3cm}} \texttt{dark} -- dark text
+  \item \textcolor{mid}{\rule{1cm}{0.3cm}} \texttt{mid} -- secondary text
+  \item \textcolor{light}{\rule{1cm}{0.3cm}} \texttt{light} -- light gray
+  \item \textcolor{linkblue}{\rule{1cm}{0.3cm}} \texttt{linkblue} -- links
+\end{itemize}
+\end{frame}
+
+% ============================================================
+\section{Speaker Notes}
+% ============================================================
+
+\begin{frame}{Speaker Notes Demo}
+This slide has speaker notes attached.
+
+\vspace{0.3cm}
+To see them, compile with:
+\begin{center}
+  \texttt{\textbackslash def\textbackslash withnotes\{1\}}
+\end{center}
+before the \texttt{\textbackslash documentclass} line.
+
+\note{
+These are the speaker notes for this slide.
+\begin{itemize}
+  \item Notes are rendered on a separate screen
+  \item They use the Inter font with dark text
+  \item The note area has a light gray background
+\end{itemize}
+Remember to mention the \texttt{pgfpages} setup!
+}
+\end{frame}
+
+% ============================================================
+%  CLOSING SLIDE
+% ============================================================
+
+\closingslide{Thank You}{Questions?}
+
+\end{document}
